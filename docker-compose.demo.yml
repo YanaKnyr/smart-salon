@@ -1,0 +1,15 @@
+services:
+  db:
+    labels:
+      com.smart-salon.purpose: demo-fixtures
+    ports:
+      - '127.0.0.1:${DEMO_MYSQL_PORT:?DEMO_MYSQL_PORT is required}:3306'
+  api:
+    labels:
+      com.smart-salon.purpose: demo-fixtures
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${DEMO_NETWORK_SUBNET:-10.247.252.0/28}

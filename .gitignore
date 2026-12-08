@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+backups/
+uploads/
+*.log
+.npm-cache/
+test-results/
+playwright-report/
+quality-results/

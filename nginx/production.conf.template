@@ -1,0 +1,18 @@
+server {
+  listen 80 default_server;
+  server_name _;
+  return 308 https://${PUBLIC_AUTHORITY}$request_uri;
+}
+
+server {
+  listen 443 ssl default_server;
+  server_name _;
+  ssl_certificate /run/salon-tls/fullchain.pem;
+  ssl_certificate_key /run/salon-tls/privkey.pem;
+  ssl_protocols TLSv1.2 TLSv1.3;
+
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" always;
+  include /etc/nginx/salon-headers.inc;
+  include /etc/nginx/salon-routes.inc;
+}

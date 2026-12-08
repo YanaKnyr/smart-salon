@@ -1,0 +1,23 @@
+services:
+  api:
+    environment:
+      NODE_ENV: production
+      COOKIE_SECURE: 'true'
+      SMTP_HOST: ${SMTP_HOST:-}
+  web:
+    environment:
+      PUBLIC_AUTHORITY: ${PUBLIC_AUTHORITY:?PUBLIC_AUTHORITY is required}
+      NGINX_ENVSUBST_FILTER: '^PUBLIC_AUTHORITY$'
+    ports: !override
+      - '${WEB_BIND_ADDRESS:-0.0.0.0}:${HTTP_PORT:-80}:80'
+      - '${WEB_BIND_ADDRESS:-0.0.0.0}:${HTTPS_PORT:-443}:443'
+    volumes:
+      - ./nginx/production.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - type: bind
+        source: ${TLS_CERT_DIR:?TLS_CERT_DIR is required}
+        target: /run/salon-tls
+        read_only: true
+        bind:
+          create_host_path: false
+  mailpit:
+    profiles: [development-mail]
