@@ -24,7 +24,7 @@
 }
 
 .notification-list li.notification-unread {
-  background: var(--navigation);
+  background: var(--blush);
   border-inline-start: 3px solid var(--accent);
 }
 
@@ -182,7 +182,8 @@
 
 .ops-table th {
   background: var(--navigation);
-  color: var(--accent);
+  color: var(--ink);
+  font-weight: 750;
 }
 
 @media (hover: hover) {
@@ -199,8 +200,9 @@
   display: inline-block;
   width: fit-content;
   padding: 0.12rem 0.45rem;
-  color: var(--accent);
-  background: var(--blush);
+  color: var(--ink);
+  background: var(--navigation);
+  border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
@@ -254,7 +256,7 @@
 }
 
 .ops-day:has(> h2 + ul) {
-  border-color: var(--rose);
+  border-top-color: var(--rose);
 }
 
 .ops-week > .ops-day:has(> h2[aria-current='date']) {
@@ -311,14 +313,14 @@
   padding: 0.5rem 0.35rem 0.5rem 0.55rem;
   border-radius: 0 var(--round) var(--round) 0;
   background: var(--surface);
-  box-shadow: inset 2px 0 var(--rose);
+  box-shadow: inset 2px 0 var(--line);
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .ops-day .ops-status {
-  padding-inline: 0.3rem;
+  padding-inline: 0.25rem;
   white-space: nowrap;
 }
 
@@ -395,5 +397,129 @@
 
   .ops-description {
     font-size: 0.85rem;
+  }
+}
+
+.workspace:has(.workspace-nav a[href='/master']) .operations {
+  > .page-title:has(+ .ops-week-toolbar) {
+    margin-bottom: 0.7rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .ops-week-toolbar {
+    gap: 0.5rem 1rem;
+    padding-block: 0.45rem;
+    border-block: 0;
+  }
+
+  .ops-week-toolbar > strong {
+    font-size: clamp(0.875rem, 1.45vw, 1.1rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ops-week-toolbar .button-row {
+    gap: 0.35rem;
+  }
+
+  .ops-week-toolbar .button {
+    padding-inline: 0.65rem;
+    border-color: var(--line);
+    color: var(--ink);
+    font-size: 0.82rem;
+  }
+
+  .ops-week-toolbar .button:nth-child(2) {
+    background: var(--blush);
+    color: var(--accent);
+  }
+
+  .ops-week-toolbar .button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ops-week {
+    gap: 1px;
+    margin-block-start: 0.6rem;
+    padding: 1px;
+    background: var(--line);
+    border-radius: var(--round);
+  }
+
+  .ops-day {
+    min-height: 9rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 0;
+    background-color: var(--surface);
+  }
+
+  .ops-day > h2 {
+    margin: -0.5rem -0.5rem 0.55rem;
+    padding: 0.6rem 0.5rem 0.55rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--navigation);
+    font-weight: 800;
+  }
+
+  .ops-day > h2 time {
+    margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ops-day:has(> h2[aria-current='date']) {
+    background-color: color-mix(in srgb, var(--blush) 35%, var(--surface));
+    box-shadow: none;
+  }
+
+  .ops-day > h2[aria-current='date'] {
+    background: var(--blush);
+    box-shadow: inset 0 2px var(--accent);
+  }
+
+  .ops-day li a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    padding: 0.45rem 0.32rem 0.45rem 0.42rem;
+    border: 1px solid var(--blush);
+    border-inline-start: 2px solid var(--rose);
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--blush) 55%, var(--surface));
+    box-shadow: none;
+  }
+
+  .ops-day li a > span:first-child {
+    color: var(--accent);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ops-day li a > small {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .ops-day .ops-status {
+    background: var(--surface);
+  }
+
+  .ops-day li a:is(:hover, :focus-visible, :active) {
+    border-inline-start-color: var(--accent);
+    background-color: var(--blush);
+  }
+
+  > .ops-section:has(> .ops-description) {
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    border: 1px solid var(--line);
+    border-inline-start: 2px solid var(--accent);
+    border-radius: var(--round);
+  }
+
+  @media (max-width: 680px) {
+    .ops-day {
+      min-height: 0;
+    }
   }
 }
